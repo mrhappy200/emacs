@@ -588,13 +588,19 @@ See: https://www.labri.fr/perso/nrougier/GTD/index.html
  "@hunspell@")
 #+end_src
 
-** Graphviz
-Add the Graphviz package and make it so inline images render correctly when evaluating graphviz dot code. Graphviz is added to loaded languages above.
+** Graphs
+Add the Graphviz and plantuml packages and make it so inline images render correctly when evaluating graphviz dot code. Graphviz is added to loaded languages above.
 ~%dep%+{graphviz-nox}~
+~%dep%+{plantuml}~
 #+begin_src emacs-lisp
-(defun my/fix-inline-images ()
-  (org-redisplay-inline-images))
-(add-hook 'org-babel-after-execute-hook 'my/fix-inline-images)
+  (defun my/fix-inline-images ()
+    (org-redisplay-inline-images))
+  (add-hook 'org-babel-after-execute-hook 'my/fix-inline-images)
+
+  (use-package plantuml-mode
+    :ensure t
+    :config
+    (setq plantuml-default-exec-mode 'executable))
 #+end_src
 
 ** Inkscape compat
@@ -730,6 +736,7 @@ Add the Graphviz package and make it so inline images render correctly when eval
   (autoload 'org-babel-expand-body:C "ob-C" nil t)
   (autoload 'org-babel-execute:dot "ob-dot" nil t)
   (autoload 'org-babel-execute:latex "ob-latex" nil t)
+  (autoload 'org-babel-execute:plantuml "plantuml" nil t)
 
   ;;; ── Execution: inject main() when :function and :arguments are present ───────
 
