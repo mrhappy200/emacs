@@ -387,11 +387,12 @@ We are going to turn off the startup message, enable a bell for when we hit file
   ;; LaTeX highlighting
   (setq org-highlight-latex-and-related '(native script entities))
   (setq org-src-fontify-natively t)
-
+  (setq org-cite-global-bibliography '("~/Documents/Org/bibliography.bib"))
 
 #+end_src
 
 #+RESULTS:
+| ~/Org/bibliography.bib |
 
 ** Evil org keybinds
 #+begin_src emacs-lisp :tangle yes
@@ -1104,6 +1105,12 @@ Add the Graphviz and plantuml packages and make it so inline images render corre
 ** LSP
 ~%dep%+{clang-tools}~
 ~%dep%+{gdb}~
+~%dep%+{vale}~
+~%dep%+{vale-ls}~
+~%dep%+{valeStyles.microsoft}~
+~%dep%+{valeStyles.proselint}~
+~%dep%+{valeStyles.write-good}~
+~%dep%+{valeStyles.readability}~
 #+begin_src emacs-lisp
   (message "language start")
   (use-package eglot
