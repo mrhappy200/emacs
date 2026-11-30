@@ -13,27 +13,36 @@ We are going to turn off the startup message, enable a bell for when we hit file
               (setq gc-cons-threshold (* 32 1024 1024)
                     gc-cons-percentage 0.1)))
     
-  (use-package benchmark-init
-   :ensure t
-   :config
+  ;;(use-package benchmark-init
+  ;; :ensure t
+  ;; :config
   ;; To disable collection of benchmark data after init is done.
-   (add-hook 'after-init-hook 'benchmark-init/deactivate))
+  ;; (add-hook 'after-init-hook 'benchmark-init/deactivate))
 
   (defun my-battery-present-p ()
-    "Return non-nil when a battery is present and detected."
-    (and (boundp 'battery-status-function)
-         battery-status-function
-         (not (string-match-p
-               "N/A"
-               (battery-format "%B"
-                               (funcall battery-status-function))))))
+  "Return non-nil when Linux exposes at least one battery device."
+  (and (file-directory-p "/sys/class/power_supply")
+       (seq-some
+        (lambda (entry)
+          (and (file-directory-p entry)
+               (string= (string-trim
+                         (with-temp-buffer
+                           (insert-file-contents
+                            (expand-file-name "type" entry))
+                           (buffer-string)))
+                        "Battery")))
+        (directory-files "/sys/class/power_supply" t "\\`BAT"))))
 
-  (run-with-idle-timer
-   1 nil
-   (lambda ()
-     (require 'battery)
-     (when (my-battery-present-p)
-       (display-battery-mode 1))))
+(run-with-idle-timer
+ 1 nil
+ (lambda ()
+   (require 'battery)
+   (if (my-battery-present-p)
+       (display-battery-mode 1)
+     ;; Also cancel an updater that may have been enabled elsewhere.
+     (display-battery-mode -1))))
+
+
 
   (use-package doom-themes
    :ensure t
@@ -41,7 +50,7 @@ We are going to turn off the startup message, enable a bell for when we hit file
    :init
    (setq doom-themes-enable-bold t
          doom-themes-enable-italic t)
-         
+           
    :config
    (load-theme 'doom-gruvbox-light t)
    (doom-themes-visual-bell-config)
@@ -117,6 +126,7 @@ We are going to turn off the startup message, enable a bell for when we hit file
 * MISC
 
 ** EMMS
+~%dep%+{python3}~
 #+begin_src emacs-lisp :tangle yes
   (message "emms start")
   (use-package emms
@@ -1135,6 +1145,7 @@ Add the Graphviz and plantuml packages and make it so inline images render corre
     :hook ((rust-mode  . eglot-ensure)
            (haskell-mode . eglot-ensure)
            (slint-mode . eglot-ensure)
+           (dart-mode . eglot-ensure)
            (nix-mode   . eglot-ensure)
            (c-mode     . eglot-ensure))
     :config
@@ -1426,6 +1437,14 @@ The rust toolchain package is defined in =flake.nix=.
     :mode "\\.slint\\'")
   (message "language done")
 #+end_src
+** Dart
+#+begin_src emacs-lisp
+  (use-package dart-mode
+    :ensure t
+    :mode "\\.dart\\'"
+    :config
+    (setq dart-format-on-save t))
+#+end_src
 
 * Modern minibuffer packages
 ~%dep%+{man-pages}~
@@ -1586,13 +1605,13 @@ The rust toolchain package is defined in =flake.nix=.
    ;;
    ;; Further reading: https://protesilaos.com/emacs/dotemacs#h:25765797-27a5-431e-8aa4-cc890a6a913a
   (use-package savehist
-    :ensure t
+    :ensure nil
     :defer 1
     :config
     (savehist-mode 1))
 
   (use-package recentf
-    :ensure t
+    :ensure nil
     :defer 1
     :config
     (recentf-mode 1))
