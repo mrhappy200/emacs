@@ -1,9 +1,9 @@
-% Created 2026-09-13 zo 14:23
+% Created 2026-10-04 zo 22:23
 % Intended LaTeX compiler: lualatex
 \documentclass[11pt,a4paper]{article}
-      \input{/nix/store/1pk2z4rd4a9c89fr6iwlvndp119zqw36-latex_templates/notes.tex}
+      \input{/nix/store/qvf16kqrqpqmmhkgzbz2r6acsrkz40kl-latex_templates/notes.tex}
             
-      \AtEndDocument{\input{/nix/store/1pk2z4rd4a9c89fr6iwlvndp119zqw36-latex_templates/notes-footer.tex}}
+      \AtEndDocument{\input{/nix/store/qvf16kqrqpqmmhkgzbz2r6acsrkz40kl-latex_templates/notes-footer.tex}}
 \author{Ronan berntsen}
 \date{2026-09-02}
 \title{Notes\\\medskip
@@ -13,7 +13,7 @@
  pdftitle={Notes},
  pdfkeywords={},
  pdfsubject={},
- pdfcreator={Emacs 30.2 (Org mode 9.7.11)}, 
+ pdfcreator={},
  pdflang={English}}
 \def\NotesSubject{$\backslash$LaTeX 101}
 \def\NotesSubtitle{My notes on the topic}
@@ -25,8 +25,9 @@
 \NotesTitlePagetrue
 \begin{document}
 
+\maketitle
 \section{Custom box testing}
-\label{sec:org3d859cd}
+\label{sec:org6dee91a}
 \begin{infobox}
   This is general information the reader should be aware of.
 \end{infobox}
@@ -43,7 +44,7 @@
   A critical issue — data loss or irreversible consequences possible.
 \end{dangerbox}
 \section{Ink.el testing}
-\label{sec:orga0c0451}
+\label{sec:org3139441}
 
 \begin{figure}
     \centering
@@ -55,10 +56,27 @@
 
 It worked, see \cref{fig:emacsconfig}
 \section{Graphviz dot}
-\label{sec:org9cfca68}
+\label{sec:orge9d98c5}
 \todo{fix graphviz render}
+\begin{verbatim}
+digraph G {
+  node [fontname = "Baskerville"];
+  edge [fontname = "Baskerville"];
+
+  config [label = "emacs.org" shape = "parallelogram"];
+  flake [label = "flake.nix" shape = "parallelogram"];
+  nix [label = "Nix" shape = "rect"];
+  wrapper [label = "Emacs Wrapper" shape = "oval"];
+
+  config -> nix;
+  flake -> nix;
+  nix -> wrapper;
+}
+\end{verbatim}
+\section{Rnote test}
+\label{sec:org4bfdd06}
 \begin{center}
-\includegraphics[width=.9\linewidth]{graph.pdf}
-\label{org3726a48}
+\includegraphics[width=.9\linewidth]{figures/rnoteTest.pdf}
+\label{org751cbd9}
 \end{center}
 \end{document}

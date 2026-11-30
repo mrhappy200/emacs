@@ -43,7 +43,7 @@ We are going to turn off the startup message, enable a bell for when we hit file
          doom-themes-enable-italic t)
          
    :config
-   (load-theme 'doom-gruvbox t)
+   (load-theme 'doom-gruvbox-light t)
    (doom-themes-visual-bell-config)
    (doom-themes-org-config))
   (setq inhibit-startup-message t
@@ -472,6 +472,7 @@ See: https://www.labri.fr/perso/nrougier/GTD/index.html
   (defvar my/org-subjects
     '(("i" "Inleiding programmeren" "ip")
       ("k" "Keerpunten" "kidi")
+      ("A" "Architectuur en computerorganisatie" "arco")
       ("a" "Academische vaardigdheden" "avi"))
     "Subject definitions as (KEY DISPLAY-NAME TAG).")
 
@@ -606,20 +607,36 @@ Add the Graphviz and plantuml packages and make it so inline images render corre
 
 ** Inkscape compat
 ~%dep%+{inkscape}~
+~%dep%+{rnote}~
 #+begin_src emacs-lisp
-  (use-package ink
-    :ensure nil
-    :commands (ink-make-figure
-               ink-duplicate-figure
-               ink-edit-figure)
-    :config
-    (my-local-leader-def
-      :states '(normal)
-      :keymaps '(latex-mode-map org-mode-map)
-      "i" '("Inkscape figures" . (keymap))
-      "i n" '("New figure (opens Inkscape)" . ink-make-figure)
-      "i d" '("Duplicates figure (opens Inkscape)" . ink-duplicate-figure)
-      "i e" '("Edits figure (opens Inkscape)" . ink-edit-figure)))
+    (use-package ink
+      :ensure nil
+      :commands (ink-make-figure
+                 ink-duplicate-figure
+                 ink-edit-figure)
+      :config
+      (my-local-leader-def
+        :states '(normal)
+        :keymaps '(latex-mode-map org-mode-map)
+        "F" '("Figure" . (keymap))
+        "F i" '("Inkscape figures" . (keymap))
+        "F i n" '("New figure (opens Inkscape)" . ink-make-figure)
+        "F i d" '("Duplicates figure (opens Inkscape)" . ink-duplicate-figure)
+        "F i e" '("Edits figure (opens Inkscape)" . ink-edit-figure)))
+
+  (use-package rnote
+      :ensure nil
+      :commands (rnote-make-figure
+                 rnote-duplicate-figure
+                 rnote-edit-figure)
+      :config
+      (my-local-leader-def
+        :states '(normal)
+        :keymaps '(latex-mode-map org-mode-map)
+        "F r" '("Rnote figures" . (keymap))
+        "F r n" '("New figure (opens rnote)" . rnote-make-figure)
+        "F r d" '("Duplicates figure (opens rnote)" . rnote-duplicate-figure)
+        "F r e" '("Edits figure (opens rnote)" . rnote-edit-figure)))
 #+end_src
 
 ** $\LaTeX$ Templates
@@ -1116,6 +1133,7 @@ Add the Graphviz and plantuml packages and make it so inline images render corre
   (use-package eglot
     :ensure t
     :hook ((rust-mode  . eglot-ensure)
+           (haskell-mode . eglot-ensure)
            (slint-mode . eglot-ensure)
            (nix-mode   . eglot-ensure)
            (c-mode     . eglot-ensure))
@@ -1225,6 +1243,9 @@ Add the Graphviz and plantuml packages and make it so inline images render corre
     :config
     (which-key-mode))
 #+end_src
+
+#+RESULTS:
+: t
 
 ** Completion
 I am doing completion using the lovely Corfu
@@ -1358,6 +1379,44 @@ The rust toolchain package is defined in =flake.nix=.
             rust-format-on-save nil))
     )
 #+end_src
+
+** Haskell
+~%dep%+{haskell-language-server}~
+~%dep%+{ghc}~
+#+begin_src emacs-lisp
+  (use-package haskell-mode
+    :ensure t
+    :config
+
+   (my-leader-def
+    :states '(normal)
+    :keymaps 'haskell-mode-map
+    "l H" '("Haskell" . (keymap))
+
+  ;; REPL & Process
+    "l H l" '("Load or reload file" . haskell-process-load-or-reload)
+    "l H r" '("Reload process" . haskell-process-reload)
+    "l H z" '("Switch to REPL" . haskell-interactive-switch)
+    "l H b" '("Cabal build" . haskell-process-cabal-build)
+    "l H c" '("Cabal command" . haskell-process-cabal)
+
+  ;; Type, Info & Navigation
+    "l H t" '("Type at point" . haskell-process-do-type)
+    "l H i" '("Info at point" . haskell-process-do-info)
+    "l H j" '("Jump to definition" . haskell-mode-jump-to-def-or-tag)
+    "l H e" '("Next error" . haskell-goto-next-error)
+    "l H E" '("Previous error" . haskell-goto-prev-error)
+
+  ;; Imports & Formatting
+    "l H f" '("Format imports" . haskell-mode-format-imports)
+    "l H s" '("Sort imports" . haskell-sort-imports)
+    "l H a" '("Align imports" . haskell-align-imports)
+    "l H I" '("Navigate imports" . haskell-navigate-imports)
+    "l H u" '("Toggle SCC at point" . haskell-mode-toggle-scc-at-point)))
+#+end_src
+
+#+RESULTS:
+: t
 
 ** Slint
 ~%dep%+{slint-lsp}~

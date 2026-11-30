@@ -13,6 +13,10 @@
       url = "path:./ink/";
       flake = false;
     };
+    rnote = {
+      url = "path:./rnote/";
+      flake = false;
+    };
     emacs-reader = {
       url = "git+https://codeberg.org/MonadicSheep/emacs-reader.git";
       flake = false;
@@ -125,6 +129,11 @@
               pname = "ink";
               version = "unstable";
               src = inputs.ink;
+            })
+            (epkgs.trivialBuild {
+              pname = "rnote";
+              version = "unstable";
+              src = inputs.rnote;
             })
             (pkgs.stdenv.mkDerivation {
               pname = "emacs-reader";
